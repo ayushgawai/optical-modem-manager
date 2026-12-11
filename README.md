@@ -164,11 +164,11 @@ gdb --args ./build/modemd --socket /tmp/modem.sock
 - **Verified here:** macOS arm64 with Apple clang, using direct `cc` builds that match the
   CMake targets. `test_core` and `test_e2e` (25 checks, CLI + NETCONF) pass normally, under
   ASan+UBSan, and `test_core` passes under TSan. The benchmark output above is real.
-- **Not verified here:** CMake itself (not installed on the build machine), Valgrind (no
-  macOS arm64 port, so the `memcheck` target is untested and LeakSanitizer is unavailable on
-  this platform), the kernel module (needs a Linux box; written for ≥ 5.x, drops
-  `no_llseek` for 6.12+), and `modem-telemetry` (nghttp2 not installed, so it was never
-  compiled here and the gRPC e2e check was skipped).
+- **Verified in CI (ubuntu-latest):** the CMake build with libxml2 and nghttp2, `ctest`, the
+  Valgrind `memcheck` target, the benchmark, and the kernel module compiled against the
+  runner's kernel headers through Kbuild. The module is compiled, not loaded: CI never
+  `insmod`s it, so its runtime behavior is untested. The gRPC end-to-end check needs `grpcurl`
+  and is skipped in CI, so `modem-telemetry` is compiled but not exercised.
 - NETCONF is a subset: base:1.0 framing only (no `:base:1.1` chunked framing), `running`
   datastore only, merge semantics only, no `lock`, `validate`, subtree filters,
   notifications or NACM. SSH comes from sshd, not from an embedded SSH library.
