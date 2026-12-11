@@ -11,4 +11,4 @@ jobs:
       - run: cmake --build build --target memcheck
       - run: cmake --build build --target bench
       - name: Kernel module builds against the runner's kernel headers
-        run: make -C kernel
+        run: make -C /lib/modules/$(uname -r)/build M=$PWD/kernel modules
