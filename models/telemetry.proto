@@ -1,0 +1,15 @@
+syntax = "proto3";
+package optical;
+service Telemetry {
+  // Five snapshots at approximately 100 ms intervals.
+  rpc Subscribe(SubscribeRequest) returns (stream Sample);
+}
+message SubscribeRequest {}
+message Sample {
+  uint32 sequence = 1;
+  uint32 generation = 2;
+  uint32 line_rate_gbps = 3;
+  sint32 rx_power_mdbm = 4;
+  uint32 osnr_mdb = 5;
+  uint32 alarm_mask = 6;
+}

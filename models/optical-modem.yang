@@ -1,0 +1,33 @@
+module optical-modem {
+  yang-version 1.1;
+  namespace "urn:optical:modem";
+  prefix om;
+
+  revision 2026-12-10 {
+    description "Initial simulated modem.";
+  }
+
+  container modem {
+    must "line-rate != 400 or modulation = 'qam16'";
+    must "slot-count * 25 = line-rate";
+    must "first-slot + slot-count <= 16";
+    leaf line-rate {
+      type uint16 { range "100 | 200 | 400"; }
+      units "Gbit/s";
+      default 100;
+    }
+    leaf modulation {
+      type enumeration { enum qpsk; enum qam16; }
+      default qpsk;
+    }
+    leaf first-slot { type uint8 { range "0..15"; } default 0; }
+    leaf slot-count { type uint8 { range "4 | 8 | 16"; } default 4; }
+    container alarms {
+      config false;
+      leaf link-loss { type boolean; }
+      leaf register-error { type boolean; }
+      leaf transitions { type uint32; }
+      leaf irq-observed { type uint32; }
+    }
+  }
+}

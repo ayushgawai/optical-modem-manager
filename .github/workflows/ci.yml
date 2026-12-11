@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cmake valgrind libxml2-dev libnghttp2-dev pkg-config linux-headers-$(uname -r)
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug && cmake --build build -j
+      - run: ctest --test-dir build --output-on-failure
+      - run: cmake --build build --target memcheck
+      - run: cmake --build build --target bench
+      - name: Kernel module builds against the runner's kernel headers
+        run: make -C kernel
